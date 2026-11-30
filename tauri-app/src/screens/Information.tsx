@@ -4,7 +4,7 @@ import "./Information.css";
 
 export default function Information() {
   return (
-    <section className="information" aria-labelledby="information-title">
+    <section className="information" aria-labelledby="information-title" tabIndex={0}>
       <ProjectOverview />
       <CreatorProfile />
     </section>

@@ -1,7 +1,40 @@
+#root:has(.information) {
+  min-height: 0;
+  height: 100dvh;
+}
+
+#root:has(.information) > .app-header {
+  flex: none;
+}
+
+.app-workspace:has(.information),
+.app-workspace:has(.information) > main {
+  min-height: 0;
+}
+
+.app-workspace:has(.information) > .career-sidebar {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.app-workspace:has(.information) .installation-terminal {
+  flex: none;
+}
+
 main > section.information {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   padding: clamp(1.25rem, 4vw, 3.75rem);
   background: #f2f2ec;
   color: #171815;
+}
+
+@media (max-width: 37rem) {
+  .app-workspace:has(.information) {
+    grid-template-rows: minmax(0, 36%) minmax(0, 1fr);
+  }
 }
 
 .information__eyebrow {
