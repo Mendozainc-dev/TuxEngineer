@@ -1,10 +1,12 @@
 import ProjectOverview from "../components/information/ProjectOverview";
+import CreatorProfile from "../components/information/CreatorProfile";
 import "./Information.css";
 
 export default function Information() {
   return (
     <section className="information" aria-labelledby="information-title">
       <ProjectOverview />
+      <CreatorProfile />
     </section>
   );
 }
