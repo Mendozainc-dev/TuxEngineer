@@ -94,3 +94,13 @@
   .career-sidebar__nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
   .career-sidebar__footer { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
 }
+
+.career-sidebar__nav button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.career-sidebar__nav p {
+  margin: 0.25rem 0;
+  font-size: 0.8125rem;
+}

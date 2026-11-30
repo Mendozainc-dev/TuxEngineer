@@ -4,3 +4,9 @@ export interface CatalogSearchResult {
   slug: string;
   description: string;
 }
+
+export interface Career {
+  id: string;
+  name: string;
+  slug: string;
+}

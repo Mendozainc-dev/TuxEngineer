@@ -1,8 +1,8 @@
-export default function Catalog({ career }: { career: string }) {
+export default function Catalog({ career }: { career?: string }) {
   return (
     <section aria-labelledby="catalog-title">
       <h2 id="catalog-title">Catálogo</h2>
-      <p>{career}</p>
+      {career && <p>{career}</p>}
     </section>
   );
 }
