@@ -29,3 +29,13 @@ h1, h2 {
   margin-block-start: auto;
   padding-block-start: 1rem;
 }
+
+.app-workspace {
+  display: grid;
+  flex: 1;
+  grid-template-columns: clamp(12rem, 20vw, 16.25rem) minmax(0, 1fr);
+}
+
+@media (max-width: 37rem) {
+  .app-workspace { grid-template-columns: minmax(0, 1fr); }
+}
