@@ -1,0 +1,58 @@
+main > section.information {
+  padding: clamp(1.25rem, 4vw, 3.75rem);
+  background: #f2f2ec;
+  color: #171815;
+}
+
+.information__eyebrow {
+  margin: 0 0 0.65rem;
+  color: #796900;
+  font: 700 0.625rem/1.5 "Space Mono", ui-monospace, monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.information em { font-family: Georgia, serif; font-weight: 400; }
+.information__intro h2 {
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.information__intro > p:last-child { margin: 1rem 0 2.4rem; color: #626359; }
+
+.information__mission {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.75rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #e6d267;
+  border-radius: 0.75rem;
+  background: #fff2a8;
+}
+
+.information__mission span { font: 700 0.75rem ui-monospace, monospace; }
+.information__mission h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.08; font-weight: 500; letter-spacing: -0.045em; }
+.information__mission p { margin: 0; color: #625a34; font-size: 0.875rem; }
+
+.information__principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  margin-block: 1rem 2.5rem;
+}
+
+.information__principles article {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid #d9dbcf;
+  border-radius: 0.75rem;
+}
+
+.information__principles p { margin: 0; color: #626359; font-size: 0.8125rem; }
+
+@media (max-width: 57rem) {
+  .information__mission { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}

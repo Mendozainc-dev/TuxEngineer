@@ -82,8 +82,9 @@
 .career-sidebar__footer button {
   border-color: #ffffff24;
   background: linear-gradient(155deg, #ffffff0f, #ffffff04 60%);
-  cursor: default;
 }
+
+.career-sidebar__footer button:disabled { cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
   .career-sidebar button { transition: none; }

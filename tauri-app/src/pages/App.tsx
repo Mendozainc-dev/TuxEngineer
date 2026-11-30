@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import InstallationTerminal from "../components/InstallationTerminal";
 import Sidebar from "../components/Sidebar";
 import Catalog from "../screens/Catalog";
+import Information from "../screens/Information";
 import { getCareers } from "../api/catalog";
 import type { Career } from "../types/catalog";
 import "../styles/global.css";
@@ -10,6 +11,7 @@ import "../styles/global.css";
 export default function App() {
   const [careers, setCareers] = useState<Career[] | null>(null);
   const [selectedId, setSelectedId] = useState<string>();
+  const [showInformation, setShowInformation] = useState(false);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
 
@@ -30,10 +32,12 @@ export default function App() {
     <>
       <Header />
       <div className="app-workspace">
-        <Sidebar careers={careers} selected={career?.id} error={error} onSelect={setSelectedId}
+        <Sidebar careers={careers} selected={showInformation ? undefined : career?.id} error={error}
+          showInformation={showInformation} onInformation={() => setShowInformation(true)}
+          onSelect={(id) => { setSelectedId(id); setShowInformation(false); }}
           onRetry={() => { setError(""); setAttempt((value) => value + 1); }} />
         <main>
-          <Catalog career={career?.name} />
+          {showInformation ? <Information /> : <Catalog career={career?.name} />}
           <InstallationTerminal />
         </main>
       </div>
