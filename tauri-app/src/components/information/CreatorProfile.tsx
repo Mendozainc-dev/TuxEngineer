@@ -3,6 +3,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import CreatorSkills from "./CreatorSkills";
+import CreatorReflection from "./CreatorReflection";
 import "./CreatorProfile.css";
 
 const credentials = [
@@ -61,6 +62,7 @@ export default function CreatorProfile() {
         </a>
         {linkError && <p role="alert">No se pudo abrir Instagram.</p>}
       </footer>
+      <CreatorReflection />
     </section>
   );
 }

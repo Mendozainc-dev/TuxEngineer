@@ -1,0 +1,34 @@
+.creator-reflection {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.375rem 1.5rem;
+  background: #171815;
+  color: #e2e3dc;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.creator-reflection__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 0.625rem;
+  background: #f2d21b;
+  color: #171815;
+}
+
+.creator-reflection .information__eyebrow { color: #f2d21b; }
+.creator-reflection h4 { margin: 0; color: white; font-size: clamp(1.25rem, 2.5vw, 1.85rem); line-height: 1.17; }
+.creator-reflection em { display: block; margin: 0.45rem 0 1.25rem; color: #b8baae; }
+.creator-reflection section { padding-block: 0.75rem; border-block-start: 1px solid #ffffff24; }
+.creator-reflection h5 { margin: 0.3rem 0 0.7rem; color: #f2d21b; font-size: 0.95rem; }
+.creator-reflection section p { margin: 0 0 0.65rem; }
+.creator-reflection ul { display: grid; gap: 0.35rem; padding: 0; list-style: none; }
+.creator-reflection li span { color: #f2d21b; }
+.creator-reflection strong { color: white; }
+
+@media (max-width: 34rem) {
+  .creator-reflection { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
+}
