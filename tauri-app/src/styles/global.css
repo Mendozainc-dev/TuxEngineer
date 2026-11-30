@@ -18,16 +18,15 @@ body {
 }
 
 main {
+  min-width: 0;
+}
+
+main > section:first-child {
   padding: 1rem;
 }
 
 h1, h2 {
   margin: 0;
-}
-
-.installation-terminal {
-  margin-block-start: auto;
-  padding-block-start: 1rem;
 }
 
 .app-workspace {

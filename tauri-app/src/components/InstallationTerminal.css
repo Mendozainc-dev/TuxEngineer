@@ -1,0 +1,40 @@
+.installation-terminal {
+  margin-block-start: auto;
+  min-inline-size: 0;
+  background: #10110e;
+  color: #e2e3dc;
+}
+
+.installation-terminal__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 1rem;
+  border-block-end: 1px solid #30312b;
+}
+
+.installation-terminal__heading h2,
+.installation-terminal__status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 0.6875rem/1.4 "Space Mono", ui-monospace, monospace;
+}
+
+.installation-terminal__status { text-transform: uppercase; }
+
+.installation-terminal__status::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5d41d;
+  content: "";
+}
+
+.installation-terminal__screen {
+  box-sizing: border-box;
+  height: clamp(6rem, 18vh, 11rem);
+  padding: 0.65rem 1rem;
+}
