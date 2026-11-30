@@ -7,18 +7,11 @@ import "./Header.css";
 const dateFormat = new Intl.DateTimeFormat("es-MX", { dateStyle: "long", timeStyle: "medium" });
 
 export default function Header() {
-  const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState("Consultando…");
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<CatalogSearchResult[] | null>(null);
   const [error, setError] = useState("");
-
-  function openSearch() {
-    if (!dialog.current) return;
-    if (!dialog.current.open) dialog.current.showModal();
-    input.current?.focus();
-  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -32,7 +25,7 @@ export default function Header() {
     function handleShortcut(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        openSearch();
+        input.current?.focus();
       }
     }
 
@@ -78,36 +71,37 @@ export default function Header() {
         <span aria-hidden="true" />
         Última actualización del catálogo · {status}
       </p>
-      <button className="app-header__search" type="button" aria-haspopup="dialog"
-        aria-keyshortcuts="Control+K Meta+K" onClick={openSearch}>
-        <span className="app-header__search-icon" aria-hidden="true" />
-        <span>Buscar software</span>
-        <kbd>Ctrl K</kbd>
-      </button>
-      <dialog className="catalog-search" ref={dialog} aria-labelledby="catalog-search-title"
-        onClose={() => updateQuery("")}>
-        <div className="catalog-search__heading">
-          <h2 id="catalog-search-title">Buscar software</h2>
-          <button type="button" onClick={() => dialog.current?.close()}>Cerrar</button>
-        </div>
-        <input ref={input} type="search" aria-label="Nombre o identificador de la aplicación"
-          placeholder="Nombre o identificador" maxLength={120} value={query}
-          onChange={(event) => updateQuery(event.target.value)} />
-        {error && <p role="alert">{error}</p>}
-        {query.trim() && !error && !results && <p role="status">Buscando…</p>}
-        {results?.length === 0 && <p role="status">No se encontraron aplicaciones.</p>}
-        {Boolean(results?.length) && (
-          <ul className="catalog-search__results">
-            {results?.map((item) => (
-              <li key={item.id}>
-                <strong>{item.name}</strong>
-                <code>{item.slug}</code>
-                {item.description && <p>{item.description}</p>}
-              </li>
-            ))}
-          </ul>
-        )}
-      </dialog>
+      <div className="app-header__search-area" role="search" aria-label="Catálogo"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && event.target instanceof HTMLElement) {
+            event.preventDefault();
+            event.target.blur();
+          }
+        }}>
+        <label className="app-header__search">
+          <span className="app-header__search-icon" aria-hidden="true" />
+          <input ref={input} type="search" aria-label="Buscar software" aria-keyshortcuts="Control+K Meta+K"
+            placeholder="Buscar software" maxLength={120} value={query}
+            onChange={(event) => updateQuery(event.target.value)} />
+          <kbd aria-hidden="true">Ctrl K</kbd>
+        </label>
+        {query.trim() && <div className="catalog-search" role="region" aria-label="Resultados de búsqueda" tabIndex={0}>
+          {error && <p role="alert">{error}</p>}
+          {query.trim() && !error && !results && <p role="status">Buscando…</p>}
+          {results?.length === 0 && <p role="status">No se encontraron aplicaciones.</p>}
+          {Boolean(results?.length) && (
+            <ul className="catalog-search__results">
+              {results?.map((item) => (
+                <li key={item.id}>
+                  <strong>{item.name}</strong>
+                  <code>{item.slug}</code>
+                  {item.description && <p>{item.description}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>}
+      </div>
     </header>
   );
 }
