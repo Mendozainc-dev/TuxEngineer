@@ -7,7 +7,7 @@ import { getCareerCatalog } from "../api/catalog";
 import type { Career, CareerCatalog, CatalogApplication } from "../types/catalog";
 import "./Catalog.css";
 
-export default function Catalog({ career }: { career?: Career }) {
+export default function Catalog({ career, onInstall }: { career?: Career; onInstall: (id: string, configureFlathub: boolean) => Promise<string> }) {
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
   const [details, setDetails] = useState<CatalogApplication | null>(null);
   const [catalog, setCatalog] = useState<CareerCatalog>();
@@ -79,7 +79,7 @@ export default function Catalog({ career }: { career?: Career }) {
         </>
       )}
       {details && <ApplicationDetails app={details} selected={selected.has(details.id)}
-        onClose={() => setDetails(null)} onToggle={() => toggle([details.id])} />}
+        onClose={() => setDetails(null)} onInstall={onInstall} onToggle={() => toggle([details.id])} />}
     </section>
   );
 }

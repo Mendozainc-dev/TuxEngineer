@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Header from "../components/Header";
-import InstallationTerminal from "../components/InstallationTerminal";
+import { installFlatpak } from "../api/installation";
+import InstallationTerminal, { type TerminalOutput } from "../components/InstallationTerminal";
 import Sidebar from "../components/Sidebar";
 import Catalog from "../screens/Catalog";
 import Information from "../screens/Information";
@@ -9,6 +10,7 @@ import type { Career } from "../types/catalog";
 import "../styles/global.css";
 
 export default function App() {
+  const terminal = useRef<TerminalOutput>(null);
   const [careers, setCareers] = useState<Career[] | null>(null);
   const [selectedId, setSelectedId] = useState<string>();
   const [showInformation, setShowInformation] = useState(false);
@@ -37,8 +39,9 @@ export default function App() {
           onSelect={(id) => { setSelectedId(id); setShowInformation(false); }}
           onRetry={() => { setError(""); setAttempt((value) => value + 1); }} />
         <main>
-          {showInformation ? <Information /> : <Catalog key={career?.id} career={career} />}
-          <InstallationTerminal />
+          {showInformation ? <Information /> : <Catalog key={career?.id} career={career}
+            onInstall={(id, configureFlathub) => installFlatpak(id, configureFlathub, (message) => terminal.current?.write(message))} />}
+          <InstallationTerminal ref={terminal} />
         </main>
       </div>
     </>

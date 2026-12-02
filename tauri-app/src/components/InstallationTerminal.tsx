@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { isTauri } from "@tauri-apps/api/core";
 import { FitAddon } from "@xterm/addon-fit";
 import { Terminal } from "@xterm/xterm";
@@ -8,8 +8,14 @@ import { startInstallationTerminal } from "../api/installation";
 import "@xterm/xterm/css/xterm.css";
 import "./InstallationTerminal.css";
 
-export default function InstallationTerminal() {
+export interface TerminalOutput {
+  write: (message: string) => void;
+}
+
+export default function InstallationTerminal({ ref }: { ref: React.Ref<TerminalOutput> }) {
   const host = useRef<HTMLDivElement>(null);
+  const instance = useRef<Terminal | null>(null);
+  useImperativeHandle(ref, () => ({ write: (message) => instance.current?.write(message) }), []);
   const [status, setStatus] = useState("Inicializando");
 
   useEffect(() => {
@@ -28,6 +34,7 @@ export default function InstallationTerminal() {
     const fit = new FitAddon();
     terminal.loadAddon(fit);
     terminal.open(element);
+    instance.current = terminal;
     fit.fit();
     terminal.writeln(`Versión ${version} · Creador: Mendozainc`);
 
@@ -54,6 +61,7 @@ export default function InstallationTerminal() {
     return () => {
       active = false;
       observer.disconnect();
+      instance.current = null;
       terminal.dispose();
     };
   }, []);

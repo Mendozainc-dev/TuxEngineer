@@ -56,7 +56,7 @@ interface CollectionResponse {
 export async function getCareerCatalog(careerId: string, signal: AbortSignal): Promise<CareerCatalog> {
   async function readCollections(table: "category_groups" | "bundles", linkTable: "group_applications" | "bundle_applications") {
     const collections = await readCatalog<CollectionResponse>(table, new URLSearchParams({
-      select: `id,name,links:${linkTable}(application:applications(id,name,slug,description,image_url))`,
+      select: `id,name,links:${linkTable}(application:applications(id,name,slug,description,image_url,installers(id,method,package_identifier)))`,
       category_id: `eq.${careerId}`,
       order: "name.asc,id.asc",
     }), signal);

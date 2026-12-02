@@ -13,6 +13,7 @@ export interface Career {
 
 export interface CatalogApplication extends CatalogSearchResult {
   image_url: string | null;
+  installers: { id: string; method: string; package_identifier: string }[];
 }
 
 export interface CareerCollection {

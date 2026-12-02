@@ -99,3 +99,26 @@
   background: #f5d41d;
   box-shadow: 0 5px 18px #a88c002b;
 }
+
+.application-details__method {
+  display: grid;
+  gap: 0.4rem;
+  margin-block-start: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.application-details__method select {
+  min-inline-size: 0;
+  padding: 0.55rem;
+  border: 1px solid #d9dbcf;
+  border-radius: 0.45rem;
+  background: #f2f2ec;
+  color: inherit;
+  font: inherit;
+}
+
+.application-details .application-details__actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
