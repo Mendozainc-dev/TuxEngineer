@@ -125,6 +125,27 @@
 .career-app__action[data-selected="true"] { border-color: #d8bb00; background: #fff2a8; }
 .career-catalog button:focus-visible { outline: 2px solid #8a7100; outline-offset: 2px; }
 
+.career-catalog button:not(:disabled) {
+  transition: transform 170ms ease, filter 170ms ease;
+}
+
+@media (hover: hover) {
+  .career-catalog button:not(:disabled):hover {
+    transform: scale(1.025);
+    filter: brightness(1.08);
+  }
+}
+
+.career-catalog button:not(:disabled):active {
+  transform: scale(0.98);
+  filter: brightness(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-catalog button:not(:disabled) { transition: none; }
+  .career-catalog button:not(:disabled):is(:hover, :active) { transform: none; }
+}
+
 @media (max-width: 62rem) {
   .career-catalog__hero, .career-combos { align-items: flex-start; flex-direction: column; }
   .career-combos__items { width: 100%; }
