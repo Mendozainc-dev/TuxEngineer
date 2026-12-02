@@ -12,7 +12,10 @@ export interface TerminalOutput {
   write: (message: string) => void;
 }
 
-export default function InstallationTerminal({ ref }: { ref: React.Ref<TerminalOutput> }) {
+export default function InstallationTerminal({ ref, yellowTheme }: {
+  ref: React.Ref<TerminalOutput>;
+  yellowTheme: boolean;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const instance = useRef<Terminal | null>(null);
   useImperativeHandle(ref, () => ({ write: (message) => instance.current?.write(message) }), []);
@@ -65,6 +68,13 @@ export default function InstallationTerminal({ ref }: { ref: React.Ref<TerminalO
       terminal.dispose();
     };
   }, []);
+
+  useEffect(() => {
+    if (!instance.current) return;
+    instance.current.options.theme = yellowTheme
+      ? { background: "#fff2a8", foreground: "#211d0f", selectionBackground: "#e4c446" }
+      : { background: "#10110e", foreground: "#e2e3dc" };
+  }, [yellowTheme]);
 
   return (
     <section className="installation-terminal" aria-labelledby="installation-terminal-title">

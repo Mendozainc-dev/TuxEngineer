@@ -38,3 +38,17 @@
   height: clamp(6rem, 18vh, 11rem);
   padding: 0.65rem 1rem;
 }
+
+:root[data-theme="yellow"] .installation-terminal {
+  background: #fff2a8;
+  color: #211d0f;
+}
+
+:root[data-theme="yellow"] .installation-terminal__heading {
+  border-color: #b59a10;
+  background: #f5d41d;
+}
+
+:root[data-theme="yellow"] .installation-terminal__status::before {
+  background: #4a3c09;
+}

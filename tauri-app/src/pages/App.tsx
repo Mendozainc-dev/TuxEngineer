@@ -94,7 +94,7 @@ export default function App() {
                 setInstallationRevision((value) => value + 1);
               }
             }} />}
-          <InstallationTerminal ref={terminal} />
+          <InstallationTerminal ref={terminal} yellowTheme={yellowTheme} />
         </main>
       </div>
     </>
