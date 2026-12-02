@@ -5,7 +5,7 @@ import "./Information.css";
 
 export default function Information() {
   return (
-    <section className="information" aria-labelledby="information-title" tabIndex={0}>
+    <section className="workspace-view information" aria-labelledby="information-title" tabIndex={0}>
       <ProjectOverview />
       <AppGuide />
       <CreatorProfile />

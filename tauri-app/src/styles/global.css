@@ -13,16 +13,33 @@ body {
   flex-direction: column;
 }
 
-#root {
-  min-height: 100vh;
-}
-
 main {
   min-width: 0;
 }
 
-main > section:first-child {
-  padding: 1rem;
+#root {
+  min-height: 0;
+  height: 100dvh;
+}
+
+#root > .app-header,
+.installation-terminal {
+  flex: none;
+}
+
+.app-workspace,
+.app-workspace > main,
+.app-workspace > .career-sidebar {
+  min-height: 0;
+}
+
+.app-workspace > .career-sidebar { overflow-y: auto; }
+
+.workspace-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 
 h1, h2 {
@@ -36,5 +53,8 @@ h1, h2 {
 }
 
 @media (max-width: 37rem) {
-  .app-workspace { grid-template-columns: minmax(0, 1fr); }
+  .app-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 36%) minmax(0, 1fr);
+  }
 }

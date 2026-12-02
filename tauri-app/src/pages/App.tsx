@@ -37,7 +37,7 @@ export default function App() {
           onSelect={(id) => { setSelectedId(id); setShowInformation(false); }}
           onRetry={() => { setError(""); setAttempt((value) => value + 1); }} />
         <main>
-          {showInformation ? <Information /> : <Catalog career={career?.name} />}
+          {showInformation ? <Information /> : <Catalog key={career?.id} career={career} />}
           <InstallationTerminal />
         </main>
       </div>

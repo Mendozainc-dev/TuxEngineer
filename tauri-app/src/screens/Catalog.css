@@ -1,0 +1,137 @@
+.career-catalog {
+  padding: clamp(1rem, 4vw, 4rem);
+  background: #f2f2ec;
+  color: #171815;
+}
+
+.career-catalog__hero, .career-catalog__kit, .career-combos, .career-combos__heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.career-catalog__hero { justify-content: space-between; }
+.career-catalog__hero h2 {
+  font-size: clamp(2rem, 4vw, 3.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+.career-catalog__hero em { font-family: Georgia, serif; font-weight: 400; }
+.career-catalog__hero p { margin: 0.9rem 0 0; color: #626359; }
+.career-catalog__hero .career-catalog__eyebrow {
+  margin: 0 0 0.6rem;
+  color: #796900;
+  font: 700 0.65rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.career-catalog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font: inherit;
+}
+
+.career-catalog__install {
+  flex: none;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #6b5900;
+  border-radius: 0.55rem;
+  background: #f5d41d;
+  color: #171815;
+  box-shadow: 0 5px 18px #a88c002b;
+}
+
+.career-catalog__kit, .career-combos { margin-block-start: 1rem; padding: 0.75rem; border-radius: 0.65rem; }
+.career-catalog__kit { border: 1px solid #e6d267; background: #fff2a8; }
+.career-catalog__kit > span, .career-combos__heading > span, .career-app__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.55rem;
+}
+
+.career-catalog__kit > span, .career-app__icon { background: #171815; color: #f5d41d; }
+.career-catalog__kit strong, .career-combos h3 { font-size: 0.85rem; }
+.career-catalog__kit p, .career-combos p { margin: 0; font-size: 0.72rem; }
+.career-catalog__kit small { margin-inline-start: auto; color: #626359; }
+
+.career-combos { background: #171815; color: #f5d41d; }
+.career-combos__heading > span { background: #f5d41d; color: #171815; }
+.career-combos__heading h3 { margin: 0; color: white; white-space: nowrap; }
+.career-combos__heading p { color: #b6b7ab; }
+.career-combos__items { display: flex; flex: 1; flex-wrap: wrap; gap: 0.45rem; }
+.career-combos__items button {
+  flex: 1 1 7rem;
+  justify-content: space-between;
+  padding: 0.5rem;
+  border: 1px solid #55564d;
+  border-radius: 0.45rem;
+  background: #252721;
+  color: #f5d41d;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.career-combos__items button[aria-pressed="true"] { background: #f5d41d; color: #171815; }
+
+.career-catalog__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-block-start: 0.85rem;
+}
+
+.career-group {
+  overflow: hidden;
+  border: 1px solid #d9dbcf;
+  border-radius: 0.75rem;
+  background: #fafaf7;
+}
+
+.career-group header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: #f5f5ef;
+}
+.career-group h3 { margin: 0; font: 700 0.7rem ui-monospace, monospace; text-transform: uppercase; }
+.career-group header span { color: #626359; font-size: 0.7rem; }
+.career-group ul { margin: 0; padding: 0; list-style: none; }
+.career-app {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-block-start: 1px solid #dedfd6;
+}
+.career-app--installed { background: #f1f8f3; }
+.career-app strong { font-size: 0.875rem; }
+.career-app p { margin: 0; color: #626359; font-size: 0.72rem; }
+.career-app button {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #d9dbcf;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #171815;
+  cursor: pointer;
+}
+.career-app button[aria-pressed="true"] { border-color: #d8bb00; background: #fff2a8; }
+.career-app button:disabled { border-color: #b5dbca; background: #ddf2e6; color: #245e45; cursor: default; }
+.career-catalog button:focus-visible { outline: 2px solid #8a7100; outline-offset: 2px; }
+
+@media (max-width: 62rem) {
+  .career-catalog__hero, .career-combos { align-items: flex-start; flex-direction: column; }
+  .career-combos__items { width: 100%; }
+}
+
+@media (max-width: 50rem) {
+  .career-catalog__groups { grid-template-columns: minmax(0, 1fr); }
+}
