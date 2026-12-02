@@ -6,9 +6,12 @@ import InstallationTerminal, { type TerminalOutput } from "../components/Install
 import Sidebar from "../components/Sidebar";
 import Catalog from "../screens/Catalog";
 import Information from "../screens/Information";
+import Settings from "../screens/Settings";
 import { getCareers } from "../api/catalog";
 import type { Career } from "../types/catalog";
 import "../styles/global.css";
+
+const themeKey = "tuxengineer.yellowTheme";
 
 export default function App() {
   const terminal = useRef<TerminalOutput>(null);
@@ -17,7 +20,15 @@ export default function App() {
   const [installationRevision, setInstallationRevision] = useState(0);
   const [careers, setCareers] = useState<Career[] | null>(null);
   const [selectedId, setSelectedId] = useState<string>();
-  const [showInformation, setShowInformation] = useState(false);
+  const [screen, setScreen] = useState<"catalog" | "information" | "settings">("catalog");
+  const [yellowTheme, setYellowTheme] = useState(() => {
+    try { return localStorage.getItem(themeKey) === "true"; } catch { return false; }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = yellowTheme ? "yellow" : "dark";
+    try { localStorage.setItem(themeKey, String(yellowTheme)); } catch { /* Keep the theme for this session. */ }
+  }, [yellowTheme]);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
 
@@ -61,12 +72,14 @@ export default function App() {
     <>
       <Header />
       <div className="app-workspace">
-        <Sidebar careers={careers} selected={showInformation ? undefined : career?.id} error={error}
-          showInformation={showInformation} onInformation={() => setShowInformation(true)}
-          onSelect={(id) => { setSelectedId(id); setShowInformation(false); }}
+        <Sidebar careers={careers} selected={screen === "catalog" ? career?.id : undefined} error={error}
+          showInformation={screen === "information"} onInformation={() => setScreen("information")}
+          showSettings={screen === "settings"} onSettings={() => setScreen("settings")}
+          onSelect={(id) => { setSelectedId(id); setScreen("catalog"); }}
           onRetry={() => { setError(""); setAttempt((value) => value + 1); }} />
         <main>
-          {showInformation ? <Information /> : <Catalog key={career?.id} career={career} installed={installed} installedForUser={installedForUser}
+          {screen === "settings" ? <Settings yellowTheme={yellowTheme} onThemeChange={setYellowTheme} />
+            : screen === "information" ? <Information /> : <Catalog key={career?.id} career={career} installed={installed} installedForUser={installedForUser}
             onInstall={async (id, configureFlathub) => {
               try {
                 return await installFlatpak(id, configureFlathub, (message) => terminal.current?.write(message));

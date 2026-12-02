@@ -24,10 +24,12 @@ interface SidebarProps {
   onSelect: (id: string) => void;
   showInformation: boolean;
   onInformation: () => void;
+  showSettings: boolean;
+  onSettings: () => void;
   onRetry: () => void;
 }
 
-export default function Sidebar({ careers, selected, error, onSelect, onRetry, showInformation, onInformation }: SidebarProps) {
+export default function Sidebar({ careers, selected, error, onSelect, onRetry, showInformation, onInformation, showSettings, onSettings }: SidebarProps) {
   return (
     <aside className="career-sidebar" aria-labelledby="career-sidebar-title">
       <div className="career-sidebar__heading">
@@ -54,7 +56,7 @@ export default function Sidebar({ careers, selected, error, onSelect, onRetry, s
       </nav>
       <div className="career-sidebar__footer">
         <button type="button" aria-pressed={showInformation} onClick={onInformation}><Info size={17} aria-hidden="true" /> Información</button>
-        <button type="button" disabled><Settings size={17} aria-hidden="true" /> Configuración</button>
+        <button type="button" aria-pressed={showSettings} onClick={onSettings}><Settings size={17} aria-hidden="true" /> Configuración</button>
       </div>
     </aside>
   );

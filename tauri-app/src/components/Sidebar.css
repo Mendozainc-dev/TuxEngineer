@@ -105,3 +105,27 @@
   margin: 0.25rem 0;
   font-size: 0.8125rem;
 }
+
+:root[data-theme="yellow"] .career-sidebar {
+  border-color: #b59a10;
+  background: #f5d41d;
+  color: #211d0f;
+}
+
+:root[data-theme="yellow"] .career-sidebar__heading,
+:root[data-theme="yellow"] .career-sidebar__footer { border-color: #211d0f45; }
+
+:root[data-theme="yellow"] .career-sidebar__heading > span,
+:root[data-theme="yellow"] .career-sidebar button[aria-pressed="true"] {
+  border-color: #332905;
+  background: linear-gradient(155deg, #3b3520, #201d12);
+  color: #fff1a1;
+  box-shadow: inset 0 1px #fff2ac45, 0 3px 9px #34290035;
+}
+
+:root[data-theme="yellow"] .career-sidebar button:not([aria-pressed="true"]) {
+  border-color: #725d1740;
+  background: linear-gradient(155deg, #fff5baab, #ffeba22b);
+}
+
+:root[data-theme="yellow"] .career-sidebar button:focus-visible { outline-color: #45380c; }
