@@ -5,7 +5,7 @@ pub(crate) fn start_installation_terminal(output: Channel<String>) -> tauri::Res
     output.send("Esperando una selección de aplicaciones.\n".into())
 }
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::{sync::Mutex, time::Duration};
 
 static INSTALLATION: Mutex<()> = Mutex::new(());
@@ -22,11 +22,43 @@ pub(crate) async fn install_flatpak(
     configure_flathub: bool,
     output: Channel<String>,
 ) -> Result<String, String> {
+    run_operation(
+        installer_id,
+        publishable_key,
+        output,
+        move |package, output| {
+            crate::installers::flatpak::install(package, configure_flathub, output)
+        },
+    )
+    .await
+}
+
+#[tauri::command]
+pub(crate) async fn uninstall_flatpak(
+    installer_id: String,
+    publishable_key: String,
+    output: Channel<String>,
+) -> Result<String, String> {
+    run_operation(
+        installer_id,
+        publishable_key,
+        output,
+        crate::installers::flatpak::uninstall,
+    )
+    .await
+}
+
+async fn run_operation(
+    installer_id: String,
+    publishable_key: String,
+    output: Channel<String>,
+    operation: impl FnOnce(&str, &Channel<String>) -> Result<String, String> + Send + 'static,
+) -> Result<String, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let result = (|| {
             let _guard = INSTALLATION
                 .try_lock()
-                .map_err(|_| "Ya hay una instalación en curso.".to_owned())?;
+                .map_err(|_| "Ya hay una operación de Flatpak en curso.".to_owned())?;
             let url = installer_url(&installer_id)?;
             if !publishable_key.starts_with("sb_publishable_") || publishable_key.len() > 200 {
                 return Err("Falta configurar la clave pública del catálogo.".into());
@@ -48,11 +80,7 @@ pub(crate) async fn install_flatpak(
             let installer = installers
                 .first()
                 .ok_or("El instalador Flatpak no está aprobado o ya no está disponible.")?;
-            crate::installers::flatpak::install(
-                &installer.package_identifier,
-                configure_flathub,
-                &output,
-            )
+            operation(&installer.package_identifier, &output)
         })();
         let message = result.as_ref().unwrap_or_else(|error| error);
         let message = if message == crate::installers::flatpak::FLATHUB_REQUIRED {
@@ -64,7 +92,7 @@ pub(crate) async fn install_flatpak(
         result
     })
     .await
-    .map_err(|_| "Se interrumpió la operación de instalación.".to_owned())?
+    .map_err(|_| "Se interrumpió la operación de Flatpak.".to_owned())?
 }
 
 fn installer_url(id: &str) -> Result<reqwest::Url, String> {
@@ -92,9 +120,20 @@ fn installer_url(id: &str) -> Result<reqwest::Url, String> {
     Ok(url)
 }
 
+#[derive(Serialize)]
+pub(crate) struct InstalledApplications {
+    all: Vec<String>,
+    user: Vec<String>,
+}
+
 #[tauri::command]
-pub(crate) async fn installed_flatpak_applications() -> Result<Vec<String>, String> {
-    tauri::async_runtime::spawn_blocking(crate::installers::flatpak::installed_applications)
-        .await
-        .map_err(|_| "No se pudo consultar el estado de Flatpak.".to_owned())?
+pub(crate) async fn installed_flatpak_applications() -> Result<InstalledApplications, String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        Ok(InstalledApplications {
+            all: crate::installers::flatpak::installed_applications(false)?,
+            user: crate::installers::flatpak::installed_applications(true)?,
+        })
+    })
+    .await
+    .map_err(|_| "No se pudo consultar el estado de Flatpak.".to_owned())?
 }

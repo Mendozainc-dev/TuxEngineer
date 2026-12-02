@@ -22,8 +22,12 @@ fn read_flatpak(args: &[&str]) -> Result<String, String> {
     String::from_utf8(output.stdout).map_err(|_| "La respuesta de Flatpak no es válida.".into())
 }
 
-pub fn installed_applications() -> Result<Vec<String>, String> {
-    let installed = read_flatpak(&["list", "--app", "--columns=application"])?;
+pub fn installed_applications(user_only: bool) -> Result<Vec<String>, String> {
+    let mut args = vec!["list", "--app", "--columns=application"];
+    if user_only {
+        args.push("--user");
+    }
+    let installed = read_flatpak(&args)?;
     Ok(installed
         .lines()
         .map(str::trim)
@@ -33,7 +37,9 @@ pub fn installed_applications() -> Result<Vec<String>, String> {
 }
 
 fn is_installed(package: &str) -> Result<bool, String> {
-    Ok(installed_applications()?.iter().any(|id| id == package))
+    Ok(installed_applications(false)?
+        .iter()
+        .any(|id| id == package))
 }
 
 fn valid_package(package: &str) -> bool {
@@ -132,8 +138,8 @@ pub fn install(
     let _ = output.send(format!(
         "Instalando {package} desde Flathub para el usuario actual.\n"
     ));
-    let mut child = Command::new("flatpak")
-        .args([
+    let status = run_flatpak(
+        &[
             "install",
             "--user",
             "--app",
@@ -142,23 +148,9 @@ pub fn install(
             "--",
             "flathub",
             package,
-        ])
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|_| "No se pudo iniciar la instalación de Flatpak.".to_owned())?;
-
-    let stdout = child.stdout.take().expect("stdout configured as piped");
-    let stderr = child.stderr.take().expect("stderr configured as piped");
-    let status = thread::scope(|scope| {
-        let stdout = scope.spawn(|| stream(stdout, output));
-        let stderr = scope.spawn(|| stream(stderr, output));
-        let status = child.wait();
-        let _ = stdout.join();
-        let _ = stderr.join();
-        status
-    });
+        ],
+        output,
+    );
     let installed = is_installed(package)?;
     match (status, installed) {
         (Ok(status), true) if status.success() => Ok("Instalación completada y verificada.".into()),
@@ -169,6 +161,66 @@ pub fn install(
             "Flatpak no confirmó la instalación. Revisa la terminal antes de reintentar.".into(),
         ),
     }
+}
+
+pub fn uninstall(package: &str, output: &Channel<String>) -> Result<String, String> {
+    if !valid_package(package) {
+        return Err("El identificador de Flatpak no es válido.".into());
+    }
+    if !installed_applications(true)?.iter().any(|id| id == package) {
+        return Err("El paquete no está instalado para el usuario actual.".into());
+    }
+
+    let _ = output.send(format!("Desinstalando {package} para el usuario actual.\n"));
+    let status = run_flatpak(
+        &[
+            "uninstall",
+            "--user",
+            "--app",
+            "--noninteractive",
+            "--assumeyes",
+            "--",
+            package,
+        ],
+        output,
+    );
+    if installed_applications(true)?.iter().any(|id| id == package) {
+        return Err("El paquete sigue instalado para tu usuario. Revisa la terminal.".into());
+    }
+    match status {
+        Ok(status) if status.success() => {
+            Ok("Aplicación desinstalada para el usuario actual.".into())
+        }
+        _ => Ok(
+            "Flatpak reportó un problema, pero el paquete ya no figura instalado para tu usuario."
+                .into(),
+        ),
+    }
+}
+
+fn run_flatpak(
+    args: &[&str],
+    output: &Channel<String>,
+) -> Result<std::process::ExitStatus, String> {
+    let mut child = Command::new("flatpak")
+        .args(args)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|_| "No se pudo iniciar la operación de Flatpak.".to_owned())?;
+
+    let stdout = child.stdout.take().expect("stdout configured as piped");
+    let stderr = child.stderr.take().expect("stderr configured as piped");
+    thread::scope(|scope| {
+        let stdout = scope.spawn(|| stream(stdout, output));
+        let stderr = scope.spawn(|| stream(stderr, output));
+        let status = child.wait();
+        let _ = stdout.join();
+        let _ = stderr.join();
+        status
+    })
+    .map_err(|_| "No se pudo esperar el resultado de Flatpak.".to_owned())
 }
 
 #[cfg(test)]

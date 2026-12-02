@@ -7,7 +7,13 @@ import { getCareerCatalog } from "../api/catalog";
 import type { Career, CareerCatalog, CatalogApplication } from "../types/catalog";
 import "./Catalog.css";
 
-export default function Catalog({ career, installed, onInstall }: { career?: Career; installed: ReadonlySet<string>; onInstall: (id: string, configureFlathub: boolean) => Promise<string> }) {
+export default function Catalog({ career, installed, installedForUser, onInstall, onUninstall }: {
+  career?: Career;
+  installed: ReadonlySet<string>;
+  installedForUser: ReadonlySet<string>;
+  onInstall: (id: string, configureFlathub: boolean) => Promise<string>;
+  onUninstall: (id: string) => Promise<string>;
+}) {
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
   const [details, setDetails] = useState<CatalogApplication | null>(null);
   const [catalog, setCatalog] = useState<CareerCatalog>();
@@ -79,7 +85,7 @@ export default function Catalog({ career, installed, onInstall }: { career?: Car
         </>
       )}
       {details && <ApplicationDetails app={details} selected={selected.has(details.id)}
-        onClose={() => setDetails(null)} onInstall={onInstall} onToggle={() => toggle([details.id])} />}
+        onClose={() => setDetails(null)} onInstall={onInstall} onUninstall={onUninstall} installed={installed} installedForUser={installedForUser} onToggle={() => toggle([details.id])} />}
     </section>
   );
 }

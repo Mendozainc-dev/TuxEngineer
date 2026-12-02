@@ -119,3 +119,16 @@
   opacity: 0.6;
   cursor: default;
 }
+
+.application-details__confirm {
+  margin: 0.75rem 0 0;
+  color: #7c302b;
+  font-size: 0.8rem;
+}
+
+.application-details .application-details__actions .application-details__remove {
+  border-color: #be5a50;
+  background: #fff1ee;
+  color: #8b3027;
+  box-shadow: none;
+}
