@@ -111,7 +111,6 @@
   padding: 0.75rem;
   border-block-start: 1px solid #dedfd6;
 }
-.career-app--installed { background: #f1f8f3; }
 .career-app strong { font-size: 0.875rem; }
 .career-app p { margin: 0; color: #626359; font-size: 0.72rem; }
 .career-app button {
@@ -124,7 +123,6 @@
   cursor: pointer;
 }
 .career-app button[aria-pressed="true"] { border-color: #d8bb00; background: #fff2a8; }
-.career-app button:disabled { border-color: #b5dbca; background: #ddf2e6; color: #245e45; cursor: default; }
 .career-catalog button:focus-visible { outline: 2px solid #8a7100; outline-offset: 2px; }
 
 @media (max-width: 62rem) {
@@ -135,3 +133,7 @@
 @media (max-width: 50rem) {
   .career-catalog__groups { grid-template-columns: minmax(0, 1fr); }
 }
+
+.career-app__icon img { object-fit: contain; }
+.career-group__empty { margin: 0; padding: 0.75rem; color: #626359; font-size: 0.8125rem; }
+.career-combos__items button:disabled { opacity: 0.6; cursor: default; }

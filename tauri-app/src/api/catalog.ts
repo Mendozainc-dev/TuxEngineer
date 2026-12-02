@@ -1,8 +1,8 @@
-import type { Career, CatalogSearchResult } from "../types/catalog";
+import type { Career, CatalogApplication, CatalogSearchResult, CareerCatalog } from "../types/catalog";
 
 const catalogUrl = "https://esqczajdqcdbkycsijgd.supabase.co/rest/v1";
 
-async function readCatalog<T>(table: "applications" | "categories", params: URLSearchParams, signal: AbortSignal): Promise<T[]> {
+async function readCatalog<T>(table: "applications" | "categories" | "category_groups" | "bundles", params: URLSearchParams, signal: AbortSignal): Promise<T[]> {
   const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
   if (typeof key !== "string" || !key.startsWith("sb_publishable_")) {
     throw new Error("Falta configurar la clave pública del catálogo.");
@@ -45,4 +45,33 @@ export function getCareers(signal: AbortSignal) {
     new URLSearchParams({ select: "id,name,slug", order: "name.asc,id.asc" }),
     signal,
   );
+}
+
+interface CollectionResponse {
+  id: string;
+  name: string;
+  links: { application: CatalogApplication | null }[];
+}
+
+export async function getCareerCatalog(careerId: string, signal: AbortSignal): Promise<CareerCatalog> {
+  async function readCollections(table: "category_groups" | "bundles", linkTable: "group_applications" | "bundle_applications") {
+    const collections = await readCatalog<CollectionResponse>(table, new URLSearchParams({
+      select: `id,name,links:${linkTable}(application:applications(id,name,slug,description,image_url))`,
+      category_id: `eq.${careerId}`,
+      order: "name.asc,id.asc",
+    }), signal);
+
+    return collections.map(({ id, name, links }) => ({
+      id,
+      name,
+      applications: links.flatMap(({ application }) => application ? [application] : [])
+        .sort((first, second) => first.name.localeCompare(second.name, "es-MX")),
+    }));
+  }
+
+  const [groups, combos] = await Promise.all([
+    readCollections("category_groups", "group_applications"),
+    readCollections("bundles", "bundle_applications"),
+  ]);
+  return { groups, combos };
 }

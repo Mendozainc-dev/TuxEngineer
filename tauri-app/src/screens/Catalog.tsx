@@ -1,13 +1,32 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CodeXml, Download } from "lucide-react";
 import CareerCombos from "../components/catalog/CareerCombos";
 import CareerGroups from "../components/catalog/CareerGroups";
-import type { Career } from "../types/catalog";
-import { softwareCombos, softwareGroups } from "./softwarePreview";
+import { getCareerCatalog } from "../api/catalog";
+import type { Career, CareerCatalog } from "../types/catalog";
 import "./Catalog.css";
 
 export default function Catalog({ career }: { career?: Career }) {
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
+  const [catalog, setCatalog] = useState<CareerCatalog>();
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const careerId = career?.id;
+
+  useEffect(() => {
+    if (!careerId) return;
+    const controller = new AbortController();
+    getCareerCatalog(careerId, controller.signal).then(
+      (data) => { if (!controller.signal.aborted) setCatalog(data); },
+      (failure: Error) => { if (!controller.signal.aborted) setError(failure.message); },
+    );
+    return () => controller.abort();
+  }, [careerId, attempt]);
+
+  const applicationCount = new Set(
+    [...(catalog?.groups ?? []), ...(catalog?.combos ?? [])]
+      .flatMap(({ applications }) => applications.map(({ id }) => id)),
+  ).size;
   const isSoftware = career?.slug === "ingenieria-en-software";
 
   function toggle(ids: string[]) {
@@ -30,22 +49,33 @@ export default function Catalog({ career }: { career?: Career }) {
           <h2 id="catalog-title">{isSoftware ? <>Construye productos <em>digitales.</em></> : career?.name ?? "Catálogo"}</h2>
           {isSoftware && <p>Un entorno completo para programar, documentar, probar y desplegar aplicaciones.</p>}
         </div>
-        {isSoftware && <button className="career-catalog__install" type="button" disabled title="Instalación aún no disponible">
+        {applicationCount > 0 && <button className="career-catalog__install" type="button" disabled title="Instalación aún no disponible">
           <Download size={17} aria-hidden="true" /> Instalar selección{selected.size > 0 && ` (${selected.size})`}
         </button>}
       </header>
 
-      {isSoftware ? (
+      {!career && <p>Selecciona una carrera.</p>}
+      {career && !catalog && !error && <p role="status">Cargando herramientas…</p>}
+      {error && <div role="alert">
+        <p>{error}</p>
+        <button type="button" onClick={() => { setError(""); setAttempt((value) => value + 1); }}>Reintentar</button>
+      </div>}
+      {career && catalog && (
         <>
-          <div className="career-catalog__kit">
-            <span><CodeXml size={20} aria-hidden="true" /></span>
-            <div><strong>Kit recomendado</strong><p>16 herramientas seleccionadas para Software</p></div>
-            <small>Vista previa</small>
-          </div>
-          <CareerCombos combos={softwareCombos} selected={selected} onToggle={toggle} />
-          <CareerGroups groups={softwareGroups} selected={selected} onSelect={(id) => toggle([id])} />
+          {applicationCount > 0 && (
+            <div className="career-catalog__kit">
+              <span><CodeXml size={20} aria-hidden="true" /></span>
+              <div>
+                <strong>Kit recomendado</strong>
+                <p>{applicationCount} {applicationCount === 1 ? "herramienta disponible" : "herramientas disponibles"} para {career.name}</p>
+              </div>
+            </div>
+          )}
+          {catalog.combos.length > 0 && <CareerCombos careerName={career.name} combos={catalog.combos} selected={selected} onToggle={toggle} />}
+          {catalog.groups.length > 0 && <CareerGroups groups={catalog.groups} selected={selected} onSelect={(id) => toggle([id])} />}
+          {!catalog.groups.length && !catalog.combos.length && <p>Esta carrera todavía no tiene grupos ni combos.</p>}
         </>
-      ) : <p>{career ? "Esta carrera todavía no tiene herramientas en la vista previa." : "Selecciona una carrera."}</p>}
+      )}
     </section>
   );
 }
