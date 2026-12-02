@@ -22,9 +22,18 @@ fn read_flatpak(args: &[&str]) -> Result<String, String> {
     String::from_utf8(output.stdout).map_err(|_| "La respuesta de Flatpak no es válida.".into())
 }
 
-fn is_installed(package: &str) -> Result<bool, String> {
+pub fn installed_applications() -> Result<Vec<String>, String> {
     let installed = read_flatpak(&["list", "--app", "--columns=application"])?;
-    Ok(installed.lines().any(|line| line.trim() == package))
+    Ok(installed
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .map(str::to_owned)
+        .collect())
+}
+
+fn is_installed(package: &str) -> Result<bool, String> {
+    Ok(installed_applications()?.iter().any(|id| id == package))
 }
 
 fn valid_package(package: &str) -> bool {

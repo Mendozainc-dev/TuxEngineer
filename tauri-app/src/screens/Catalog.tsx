@@ -7,7 +7,7 @@ import { getCareerCatalog } from "../api/catalog";
 import type { Career, CareerCatalog, CatalogApplication } from "../types/catalog";
 import "./Catalog.css";
 
-export default function Catalog({ career, onInstall }: { career?: Career; onInstall: (id: string, configureFlathub: boolean) => Promise<string> }) {
+export default function Catalog({ career, installed, onInstall }: { career?: Career; installed: ReadonlySet<string>; onInstall: (id: string, configureFlathub: boolean) => Promise<string> }) {
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
   const [details, setDetails] = useState<CatalogApplication | null>(null);
   const [catalog, setCatalog] = useState<CareerCatalog>();
@@ -74,7 +74,7 @@ export default function Catalog({ career, onInstall }: { career?: Career; onInst
             </div>
           )}
           {catalog.combos.length > 0 && <CareerCombos careerName={career.name} combos={catalog.combos} selected={selected} onToggle={toggle} />}
-          {catalog.groups.length > 0 && <CareerGroups groups={catalog.groups} selected={selected} onDetails={setDetails} />}
+          {catalog.groups.length > 0 && <CareerGroups groups={catalog.groups} selected={selected} installed={installed} onDetails={setDetails} />}
           {!catalog.groups.length && !catalog.combos.length && <p>Esta carrera todavía no tiene grupos ni combos.</p>}
         </>
       )}

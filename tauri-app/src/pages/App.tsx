@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { isTauri } from "@tauri-apps/api/core";
 import Header from "../components/Header";
-import { installFlatpak } from "../api/installation";
+import { getInstalledFlatpakApplications, installFlatpak } from "../api/installation";
 import InstallationTerminal, { type TerminalOutput } from "../components/InstallationTerminal";
 import Sidebar from "../components/Sidebar";
 import Catalog from "../screens/Catalog";
@@ -11,6 +12,8 @@ import "../styles/global.css";
 
 export default function App() {
   const terminal = useRef<TerminalOutput>(null);
+  const [installed, setInstalled] = useState<ReadonlySet<string>>(() => new Set());
+  const [installationRevision, setInstallationRevision] = useState(0);
   const [careers, setCareers] = useState<Career[] | null>(null);
   const [selectedId, setSelectedId] = useState<string>();
   const [showInformation, setShowInformation] = useState(false);
@@ -26,6 +29,21 @@ export default function App() {
     return () => controller.abort();
   }, [attempt]);
 
+  useEffect(() => {
+    if (!isTauri()) return;
+    let active = true;
+    const refresh = () => setInstallationRevision((value) => value + 1);
+    window.addEventListener("focus", refresh);
+    void getInstalledFlatpakApplications().then(
+      (ids) => { if (active) setInstalled(new Set(ids)); },
+      () => { if (active) setInstalled(new Set()); },
+    );
+    return () => {
+      active = false;
+      window.removeEventListener("focus", refresh);
+    };
+  }, [installationRevision]);
+
   const career = careers?.find(({ id }) => id === selectedId)
     ?? careers?.find(({ slug }) => slug === "ingenieria-en-software")
     ?? careers?.[0];
@@ -39,8 +57,14 @@ export default function App() {
           onSelect={(id) => { setSelectedId(id); setShowInformation(false); }}
           onRetry={() => { setError(""); setAttempt((value) => value + 1); }} />
         <main>
-          {showInformation ? <Information /> : <Catalog key={career?.id} career={career}
-            onInstall={(id, configureFlathub) => installFlatpak(id, configureFlathub, (message) => terminal.current?.write(message))} />}
+          {showInformation ? <Information /> : <Catalog key={career?.id} career={career} installed={installed}
+            onInstall={async (id, configureFlathub) => {
+              try {
+                return await installFlatpak(id, configureFlathub, (message) => terminal.current?.write(message));
+              } finally {
+                setInstallationRevision((value) => value + 1);
+              }
+            }} />}
           <InstallationTerminal ref={terminal} />
         </main>
       </div>

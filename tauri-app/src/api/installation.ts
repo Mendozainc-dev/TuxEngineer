@@ -11,3 +11,7 @@ export function installFlatpak(installerId: string, configureFlathub: boolean, o
   const output = new Channel<string>(onOutput);
   return invoke<string>("install_flatpak", { installerId, publishableKey, configureFlathub, output });
 }
+
+export function getInstalledFlatpakApplications() {
+  return invoke<string[]>("installed_flatpak_applications");
+}

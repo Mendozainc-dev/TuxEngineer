@@ -91,3 +91,10 @@ fn installer_url(id: &str) -> Result<reqwest::Url, String> {
         .append_pair("limit", "1");
     Ok(url)
 }
+
+#[tauri::command]
+pub(crate) async fn installed_flatpak_applications() -> Result<Vec<String>, String> {
+    tauri::async_runtime::spawn_blocking(crate::installers::flatpak::installed_applications)
+        .await
+        .map_err(|_| "No se pudo consultar el estado de Flatpak.".to_owned())?
+}

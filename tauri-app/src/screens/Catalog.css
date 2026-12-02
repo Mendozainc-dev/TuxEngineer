@@ -174,3 +174,11 @@
 }
 .career-group__empty { margin: 0; padding: 0.75rem; color: #626359; font-size: 0.8125rem; }
 .career-combos__items button:disabled { opacity: 0.6; cursor: default; }
+
+.career-app[data-installed="true"] { background: #f1f8f3; }
+.career-app[data-installed="true"] .career-app__action {
+  border-color: #a8d0b7;
+  background: #e0f2e6;
+  color: #245e45;
+}
+.career-app .career-app__status { color: #245e45; font-weight: 600; }
