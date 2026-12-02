@@ -53,10 +53,7 @@
 .application-details__app .career-app__icon {
   inline-size: 30px;
   block-size: 30px;
-  border: 1px solid #dedfd6;
   border-radius: 0.45rem;
-  background: #fafaf7;
-  color: #50664b;
 }
 
 .application-details__app > div { min-inline-size: 0; overflow-wrap: anywhere; }
