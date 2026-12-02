@@ -1,0 +1,101 @@
+.application-details {
+  box-sizing: border-box;
+  width: min(458px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.75rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #171815;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.application-details::backdrop { background: #10110eb3; backdrop-filter: blur(7px); }
+.application-details__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-block-end: 1.25rem;
+  border-radius: 0.65rem;
+  background: #171815;
+  color: #f5d41d;
+}
+
+.application-details__eyebrow {
+  margin: 0 0 0.65rem;
+  color: #796900;
+  font: 700 0.625rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.application-details h2 { margin: 0; font-size: 1.75rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.application-details__description { margin: 1rem 0; color: #626359; font-size: 0.8125rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+
+.application-details__app, .application-details__note {
+  padding: 0.65rem;
+  border: 1px solid #d9dbcf;
+  border-radius: 0.5rem;
+  background: #f2f2ec;
+  font-size: 0.75rem;
+}
+
+.application-details__app {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  box-sizing: border-box;
+  inline-size: min(198px, 100%);
+  min-block-size: 48px;
+}
+
+.application-details__app .career-app__icon {
+  inline-size: 30px;
+  block-size: 30px;
+  border: 1px solid #dedfd6;
+  border-radius: 0.45rem;
+  background: #fafaf7;
+  color: #50664b;
+}
+
+.application-details__app > div { min-inline-size: 0; overflow-wrap: anywhere; }
+.application-details__app code { display: block; color: #626359; font-size: 0.6875rem; }
+.application-details__check { margin-inline-start: auto; flex: none; color: #408761; }
+.application-details__note {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 42px;
+  box-sizing: border-box;
+  margin: 1rem 0 0;
+  color: #315342;
+  font-weight: 600;
+}
+.application-details__note svg { flex: none; color: #408761; }
+
+.application-details__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 1.5rem;
+}
+
+.application-details .application-details__actions button {
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid #d9dbcf;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #171815;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.application-details .application-details__actions button:last-child {
+  border-color: #171815;
+  background: #f5d41d;
+  box-shadow: 0 5px 18px #a88c002b;
+}

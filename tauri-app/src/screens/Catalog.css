@@ -111,9 +111,9 @@
   padding: 0.75rem;
   border-block-start: 1px solid #dedfd6;
 }
-.career-app strong { font-size: 0.875rem; }
+.career-app .career-app__name { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font-size: 0.875rem; font-weight: 700; text-align: start; }
 .career-app p { margin: 0; color: #626359; font-size: 0.72rem; }
-.career-app button {
+.career-app .career-app__action {
   width: 2rem;
   height: 2rem;
   border: 1px solid #d9dbcf;
@@ -122,7 +122,7 @@
   color: #171815;
   cursor: pointer;
 }
-.career-app button[aria-pressed="true"] { border-color: #d8bb00; background: #fff2a8; }
+.career-app__action[data-selected="true"] { border-color: #d8bb00; background: #fff2a8; }
 .career-catalog button:focus-visible { outline: 2px solid #8a7100; outline-offset: 2px; }
 
 @media (max-width: 62rem) {

@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { CodeXml, Download } from "lucide-react";
+import ApplicationDetails from "../components/catalog/ApplicationDetails";
 import CareerCombos from "../components/catalog/CareerCombos";
 import CareerGroups from "../components/catalog/CareerGroups";
 import { getCareerCatalog } from "../api/catalog";
-import type { Career, CareerCatalog } from "../types/catalog";
+import type { Career, CareerCatalog, CatalogApplication } from "../types/catalog";
 import "./Catalog.css";
 
 export default function Catalog({ career }: { career?: Career }) {
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
+  const [details, setDetails] = useState<CatalogApplication | null>(null);
   const [catalog, setCatalog] = useState<CareerCatalog>();
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -72,10 +74,12 @@ export default function Catalog({ career }: { career?: Career }) {
             </div>
           )}
           {catalog.combos.length > 0 && <CareerCombos careerName={career.name} combos={catalog.combos} selected={selected} onToggle={toggle} />}
-          {catalog.groups.length > 0 && <CareerGroups groups={catalog.groups} selected={selected} onSelect={(id) => toggle([id])} />}
+          {catalog.groups.length > 0 && <CareerGroups groups={catalog.groups} selected={selected} onDetails={setDetails} />}
           {!catalog.groups.length && !catalog.combos.length && <p>Esta carrera todavía no tiene grupos ni combos.</p>}
         </>
       )}
+      {details && <ApplicationDetails app={details} selected={selected.has(details.id)}
+        onClose={() => setDetails(null)} onToggle={() => toggle([details.id])} />}
     </section>
   );
 }
