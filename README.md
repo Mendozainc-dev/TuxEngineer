@@ -1,5 +1,31 @@
 # TuxEngineer
 
+```
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣴⠶⢶⣤⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡺⢻⡫⠔⢠⡗⠁⠉⠺⢦⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⢟⠎⡷⠁⠀⡞⠀⠀⠀⠀⠀⢻⢆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡽⡎⠀⠁⠀⠀⠁⠀⢠⠤⠄⢀⡀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⣾⠓⠃⠉⠉⠉⠉⠉⢉⣘⣒⣲⣚⣦⢽⣇⠀⠀⣴⠾⠷⢶⣄⡀⠀
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢹⣿⡟⣹⣍⢿⣿⠉⣴⣆⠸⣿⣾⡿⣿⠝⣠⡾⡯⣀⠀⠀⠙⢷⡄
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣹⠟⠍⠩⢵⠻⢯⣸⣿⣷⢷⡏⣴⣟⡪⢜⣷⡿⣦⣁⣼⠇
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣏⢄⠀⠀⠀⠀⣀⠔⢎⡿⣻⣿⣿⠋⣤⠊⠑⣿⣼⣟⢿⠃⠀
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣕⢭⡐⠂⣉⠴⣲⣕⢿⣿⣿⠡⡺⠃⠀⡔⠁⣵⡿⠁⠀⠀
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣿⣿⡟⠈⠻⠍⣉⠩⠟⠊⠁⢘⢿⢊⠜⠀⢀⠎⢀⣾⠊⠀⠀⠀⠀
+                                            ⠀⠀⠀⠀⠀⠀⠀⢀⣾⣫⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⣰⡻⢡⠊⠀⡠⠃⣠⣿⣣⠀⠀⠀⠀⠀
+                                            ⠀⠀⠀⠀⠀⠀⢠⡿⣵⣿⡿⠁⠀⠀⠀⠀⠀⠀⢀⣼⠟⣰⣁⣤⣴⣥⣖⣻⣿⣿⣧⠀⠀⠀⠀
+                                            ⠀⠀⠀⠀⠀⢠⣿⣽⣿⣿⠃⠀⠀⠀⠀⠀⠀⢠⣾⢋⠜⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇⠀⠀⠀
+                                            ⠀⠀⠀⠀⢀⣿⣿⣿⣛⠛⢷⣤⡀⠀⠀⠀⣰⡟⢡⠊⠀⡹⢿⣿⣿⣿⣿⣿⣿⣿⣿⢿⠀⠀⠀
+                                            ⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣷⣿⣿⣆⢀⣼⠏⡰⠁⠀⡔⠁⡴⠛⢿⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀
+                                            ⠀⠀⠀⠀⣠⡿⡛⡻⣿⣿⣿⣿⣿⣿⣞⣃⠜⠀⢀⠎⢀⡞⠕⣠⡺⠭⢝⡻⣿⣿⣿⣄⠀⠀⠀
+                                            ⠀⣀⣔⠾⡫⠎⠀⠈⢎⣯⠉⠉⠉⣼⠀⠋⠒⣤⡃⣠⢯⠊⠀⣧⠁⠀⠀⠈⠑⠄⠀⢹⡇⠀⠀
+                                            ⢰⡟⠀⡎⠀⠀⠀⠀⠈⢌⢧⡀⠀⡇⠀⠀⠄⣀⢵⡳⠁⠀⢸⠿⠀⠀⠀⠀⢠⠃⠀⠈⢾⣄⠀
+                                            ⢨⣻⠀⠘⠦⡀⠀⠀⠀⠈⢎⢻⣶⣷⣦⢴⠯⠓⠁⠀⣀⠔⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⡇
+                                            ⢸⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣤⣀⣀⣀⣀⣠⣴⣾⢇⠀⠀⠀⠀⠀⠀⣀⢀⣠⣴⠟⠁
+                                            ⠘⠷⣧⣤⣄⣀⡀⠀⠀⠀⠀⠀⠀⣼⡿⣿⠿⠿⠿⢿⣿⣿⡘⡀⠀⠀⢀⠔⣪⡾⠟⠉⠀⠀⠀
+                                            ⠀⠀⠀⠈⠉⠉⠙⠻⠶⣤⣤⣤⠾⠋⠀⠀⠀⠀⠀⠀⠀⠘⢷⣌⣁⣩⣵⠾⠋⠀⠀⠀⠀⠀⠀
+                                            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀
+```
+
 TuxEngineer is a Linux desktop app that helps you find and install software for your classes and projects. Browse the catalog by field of study, or search for a tool by name when you already know what you need. Each application has a card with a description and, when available, an installer you can run from the app.
 
 If you're setting up Linux for the first time, start with your field of study and look through the groups listed under it. If you're setting up an existing project, search for the tools the project calls for and open each card to see what's available.
